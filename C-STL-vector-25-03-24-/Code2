@@ -1,0 +1,27 @@
+#include<iostream>
+#include<vector>
+using namespace std;
+
+int main() {
+	vector<int> vec;
+	vector<int>::iterator it;
+
+	for (int i = 0; i < 600; i += 100)  // 0, 100, 200, 300, 400, 500
+		vec.push_back(i);
+	cout << vec.size() << endl;  // 6
+	
+	vec.pop_back();  // 0, 100, 200, 300, 400
+	cout << *vec.rbegin() << endl;  // 400
+
+	cout << vec.size() << endl;  // 5
+	cout << vec.capacity() << endl << endl;  // 6(벡터에 할당된 공간 수)
+	
+	vec.insert(vec.begin() + 3, 500);  // 0, 100, 200, 500, 300, 400
+	
+	it = vec.begin();
+	for (int i = 0; i < vec.size(); i++)
+		cout << *(it + i) << endl;
+
+
+	return 0;
+}
