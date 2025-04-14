@@ -1,0 +1,31 @@
+#include<iostream>
+#include<map>
+using namespace std;
+
+int main() {
+	map<int, int>hash1;
+	map<int, int>hash2;
+	int len1, len2, out = 0;
+
+	cin >> len1 >> len2;
+	for (int i = 1; i <= len1; i++) {
+		int data;  cin >> data;
+		hash1[i] = data;
+	}
+	for (int i = 1; i <= len2; i++) {
+		int data;  cin >> data;
+		hash2[i] = data;
+	}
+	for (int i = 1; i <= len1; i++) {
+		if (hash2.count(hash1[i]) != 0)
+			out += 1;
+	}
+	for (int i = 1; i <= len2; i++) {
+		if (hash1.count(hash2[i]) != 0)
+			out += 1;
+	}
+	cout << out << "\n";
+
+
+	return 0;
+}
