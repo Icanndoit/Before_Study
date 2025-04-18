@@ -1,0 +1,18 @@
+#include<iostream>
+using namespace std;
+
+int main() {
+	int n;
+
+	cin >> n;
+	for (int i = 0; i < n; i++) {
+		int floor, room, guestnum;  // 각각 호텔의 층 수, 각 층의 방 수, 몇 번째 손님
+		cin >> floor >> room >> guestnum;
+		if (guestnum % floor == 0)
+			cout << (100 * floor) + (guestnum / floor) << "\n";
+		else
+			cout << ((guestnum % floor) * 100) + (guestnum / floor + 1) << "\n";
+	}
+
+	return 0;
+}
