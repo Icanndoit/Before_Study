@@ -1,0 +1,23 @@
+#include<iostream>
+#include<string>
+#include<map>
+using namespace std;
+
+int main() {
+	int n, m;
+	map<string, int>hash, check;
+
+	cin >> n >> m;
+	for (int i = 0; i < n; i++) {
+		string str;  cin >> str;
+		hash[str] = 1;
+	}
+	for (int i = 0; i < m; i++) {
+		string str;  cin >> str;
+		if (hash.count(str) != 0 && check.count(str) == 0)
+			check[str] = 1;
+	}
+	cout << check.size() << endl;
+
+	return 0;
+}
