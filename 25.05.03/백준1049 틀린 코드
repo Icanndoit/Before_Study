@@ -1,0 +1,34 @@
+#include<iostream>
+#include<algorithm>
+using namespace std;
+
+int main() {
+	int out = 0, n, m;
+	int* six, * one;
+
+	cin >> n >> m;
+	six = new int[m];
+	one = new int[m];
+
+	for (int i = 0; i < m; i++) {
+		cin >> six[i] >> one[i];
+	}
+	int minsix = *min_element(six, six + m);
+	int minone = *min_element(one, one + m);
+
+	while (n != 0)
+	{
+		if (n >= 6) {
+			out += (minsix * (n / 6));
+			n -= ((n / 6) * 6);
+		}
+		else {
+			out += (minone * n);
+			n = 0;
+		}
+	}cout << out << endl;
+
+	delete[]six;
+	delete[]one;
+	return 0;
+}
