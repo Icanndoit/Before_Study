@@ -1,0 +1,9 @@
+lst = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K'
+       , 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
+
+for i in range(int(input())):
+    string, hap = input(), 0
+    for j in lst:
+        if j not in string:
+            hap += ord(j)
+    print(hap)

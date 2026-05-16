@@ -1,0 +1,6 @@
+for i in range(int(input())):
+    string = input()
+    total = 2015 # 'A' ~ 'Z' 아스키 총합 2015
+    for j in string:
+        total -= ord(j)
+    print(total)
