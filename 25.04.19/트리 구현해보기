@@ -1,0 +1,80 @@
+#include<iostream>
+using namespace std;
+
+struct Node {
+	int data;
+	Node* LinkLeft;
+	Node* LinkRight;
+};
+
+// 노드 생성 함수
+void newnode(int data, Node* node) {
+	node->data = data;
+	node->LinkLeft = node->LinkRight = nullptr;
+}
+
+// 전위 순회
+void Preorder_Traversal(Node* node) {
+	if (node == nullptr) return;
+	cout << node->data << " ";
+	Preorder_Traversal(node->LinkLeft);
+	Preorder_Traversal(node->LinkRight);
+}
+
+// 중위 순회
+void Inorder_Traversal(Node* node) {
+	if (node == nullptr) return;
+	Inorder_Traversal(node->LinkLeft);
+	cout << node->data << " ";
+	Inorder_Traversal(node->LinkRight);
+}
+
+// 후위 순회
+void Postorder_Traversal(Node* node) {
+	if (node == nullptr) return;
+	Postorder_Traversal(node->LinkLeft);
+	Postorder_Traversal(node->LinkRight);
+	cout << node->data << " ";
+}
+
+int main() {
+	// 노드 선언
+	Node root, n1, n2, n3, n4, n5, n6;
+
+	// 노드 값 할당
+	newnode(10, &root);
+	newnode(4, &n1);
+	newnode(8, &n2);
+	newnode(3, &n3);
+	newnode(5, &n4);
+	newnode(7, &n5);
+	newnode(9, &n6);
+
+	/* 수동 연결로 트리 구성
+			 10
+		   /    \
+		  4      8
+		 / \    / \
+		3   5  7   9
+	*/
+	root.LinkLeft = &n1;
+	root.LinkRight = &n2;
+	n1.LinkLeft = &n3;
+	n1.LinkRight = &n4;
+	n2.LinkLeft = &n5;
+	n2.LinkRight = &n6;
+
+	cout << "전위 순회 : ";
+	Preorder_Traversal(&root);  // 10 4 3 5 8 7 9
+	cout << "\n";
+
+	cout << "중위 순회 : ";
+	Inorder_Traversal(&root);  // 3 4 5 10 7 8 9
+	cout << "\n";
+
+	cout << "후위 순회 : ";
+	Postorder_Traversal(&root);  // 3 5 4 7 9 8 10
+	cout << "\n";
+
+	return 0;
+}
