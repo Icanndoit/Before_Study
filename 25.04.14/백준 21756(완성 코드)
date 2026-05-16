@@ -1,0 +1,30 @@
+#include<iostream>
+#include<vector>
+using namespace std;
+
+int del(vector<int>& arr) {
+	vector<int>arr2;
+	while (arr.size() != 1)
+	{
+		for (int i = 0; i < arr.size(); i++) {
+			if ((i + 1) % 2 == 0)
+				arr2.push_back(arr[i]);
+		}
+		arr = arr2;
+		arr2.clear();
+	}
+	return arr[0];
+}
+
+int main() {
+	vector<int>arr;
+	int n;
+
+	cin >> n;
+	for (int i = 1; i <= n; i++)
+		arr.push_back(i);
+
+	cout << del(arr) << "\n";
+
+	return 0;
+}

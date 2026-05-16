@@ -1,0 +1,65 @@
+#include<iostream>
+using namespace std;
+
+struct Node {
+	int data;
+	Node* link;
+};
+
+struct Head {
+	Node* link;
+};
+
+void NewNode(Head* head, int i) {
+	Node* newnode = new Node();
+	newnode->data = i;
+	newnode->link = nullptr;
+	if (head->link == nullptr)
+		head->link = newnode;
+	else {
+		Node* tmp = head->link;
+		while (tmp->link != nullptr)
+			tmp = tmp->link;
+		tmp->link = newnode;
+	}
+}
+
+int DelNode(Head* head, int* len) {
+	while (*len != 1)
+	{
+		int end = (*len);
+		for (int i = 1; i <= end; i++) 
+		{
+			Node* tmp = head->link;
+			if (i % 2 == 1) {
+				if (i == 1)
+				{
+					Node* del = tmp;
+					head->link = tmp->link;
+					delete del;
+				}
+				else {
+
+				}
+				(*len)--;
+			}
+			else {
+
+			}
+		}
+	}
+	return head->link->data;
+}
+
+int main() {
+	Head head;
+	head.link = nullptr;
+
+	int len;  cin >> len;
+	for (int i = 1; i <= len; i++)
+		NewNode(&head, i);
+
+	cout << DelNode(&head, &len) << endl;
+	
+	return 0;
+}
