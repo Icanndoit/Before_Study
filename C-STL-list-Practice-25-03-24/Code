@@ -1,0 +1,68 @@
+#include<iostream>
+#include<list>
+using namespace std;
+
+void output(list<int> lst) {  // 리스트 출력 함수
+	if (lst.empty())
+		cout << "리스트가 비어있습니다.\n\n";
+	else
+	{
+		list<int>::iterator it;
+		int i = 0;
+		for (it = lst.begin(); it != lst.end(); it++) {
+			cout << "lst[" << i << "] : " << *it << endl;
+			i++;
+		}
+		cout << endl;
+	}
+}
+
+int main(void) {
+	list<int> lst;  // int형 자료를 저장하는 리스트
+	list<int>::iterator it;  // 반복지(이터레이터) 선언
+
+	lst.push_back(100);
+	lst.push_back(200);
+	lst.push_back(300);
+	lst.push_back(400);
+	lst.push_back(500);
+	lst.push_back(600);
+	lst.push_front(0);  // 0, 100, 200, 300, 400, 500, 600
+	cout << lst.empty() << endl;  // 0(False)
+	cout << lst.size() << endl;  // 7
+
+	output(lst);
+
+	lst.reverse();
+	output(lst);  // 600, 500, 400, 300, 200, 100, 0
+
+	lst.reverse();  // 0, 100, 200, 300, 400, 500, 600
+
+	lst.pop_front();  // 100, 200, 300, 400, 500, 600
+	lst.pop_back();  // 100, 200, 300, 400, 500
+	output(lst);
+
+	lst.clear();  // 리스트의 내부요소 전부 삭제
+	cout << lst.size() << endl;  //  0
+	cout << lst.empty() << endl;  // 1(True)
+	output(lst);
+
+	for (int i = 100; i < 600; i +=100)  // 100, 200, 300, 400, 500
+		lst.push_back(i);
+
+	cout << *lst.rbegin() << "\n\n";  // 500(리스트의 역순으로 첫번째 요소)
+	
+	it = lst.begin();
+	advance(it, 2);  // 2번째 위치로 이동
+	lst.insert(it, 0);
+	output(lst);  // 100, 200, 0, 300, 400, 500
+
+	it = lst.begin();
+	advance(it, 1);  // 1번째 위치로 이동
+	lst.insert(it, 700);
+	output(lst); // 100, 700, 200, 0, 300, 400, 500
+
+	
+
+	return 0;
+}
