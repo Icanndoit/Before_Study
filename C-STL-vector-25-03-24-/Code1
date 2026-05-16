@@ -1,0 +1,42 @@
+#include<iostream>
+#include<vector>
+using namespace std;
+
+/*	vector란 ?
+	*어떠한 자료형도 넣을 수 있는 동적 배열
+	*vector에 저장된 요소는 연속된 메모리 공간에 위치
+	*요소 수가 증가함에 따라 메모리를 자동으로 관리
+	*어떤 요소에도 임의 접근이 가능
+*/
+
+// 벡터의 끝에서 삽입, 삭제는 상수시간
+/* 시작, 중간에서 삽입/삭제는 가능하지만
+   벡터의 크기에 선형시간 */
+
+void output(vector<int> lst) {
+	vector<int>::iterator it = lst.begin();
+	for (int i = 0; i < lst.size(); i++)
+		cout << *(it + i) << endl;
+	cout << endl;
+}
+
+int main() {
+	vector<int> a;  // 빈 벡터a 생성
+	vector<int> b(5);  // 크기가 5이고, 모든 요소가 0인 벡터b 생성
+	vector<int> c(5, 10);  // 크기가 5이고, 모든 요소가 10으로 초기화된 벡터c 생성
+	vector<int>::iterator r, s;
+
+	a.push_back(1);  a.push_back(2);  a.push_back(3);
+	r = a.begin();  s = a.end();
+
+	cout << *r << endl;  // 1
+	cout << *(r + 1) << endl;  // 2
+	cout << *(r + 2) << endl;  // 3
+	cout << *(--s) << endl << endl;  // 3
+
+	output(b);  // 0, 0, 0, 0, 0
+	output(c);  // 10, 10, 10, 10, 10
+
+
+	return 0;
+}
